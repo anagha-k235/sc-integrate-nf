@@ -1,0 +1,4 @@
+sample,h5ad
+donorA,/abs/path/to/donorA.h5ad
+donorB,/abs/path/to/donorB.h5ad
+donorC,/abs/path/to/donorC.h5ad

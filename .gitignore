@@ -1,0 +1,44 @@
+# Nextflow working files
+work/
+.nextflow/
+.nextflow.log*
+.nextflow/
+
+# nf-test
+.nf-test/
+.nf-test.log
+nf-test.config
+
+# Pipeline results
+results/
+results_all_methods*/
+reports/
+
+# Synthetic test data
+test_data/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.Rhistory
+
+# Conda and virtual environments
+.conda/
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS and editor files
+.DS_Store
+*.swp
+*~
+
+# Credentials and secrets
+.env
+.env.*
+*.pem
+*.key
+.aws/

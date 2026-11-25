@@ -1,0 +1,28 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.10" }
+      - name: Install analysis deps (Harmony path only — fast, no GPU/torch)
+        # pins match env/environment.yml; numba 0.60 + umap 0.5.7 keep scib-metrics' full suite working
+        run: |
+          pip install "scanpy>=1.10" "anndata>=0.10" harmonypy scikit-misc scikit-learn \
+            leidenalg igraph "scib-metrics>=0.5" "numba==0.60.*" "umap-learn==0.5.7" \
+            "pynndescent>=0.5.11" matplotlib pandas numpy
+      - name: Install Nextflow
+        run: |
+          curl -s https://get.nextflow.io | bash
+          sudo mv nextflow /usr/local/bin/
+      - name: Generate synthetic test data
+        run: python assets/make_test_data.py
+      - name: Run pipeline end-to-end (test profile, local executor)
+        run: nextflow run . -profile test -ansi-log false
+      - name: Check outputs exist
+        run: test -f results/benchmark/metrics.csv && test -f results/report.html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: results, path: results/ }

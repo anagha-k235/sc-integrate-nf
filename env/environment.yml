@@ -1,0 +1,21 @@
+name: sc-integrate
+channels: [conda-forge, bioconda]
+dependencies:
+  - python=3.10          # 3.13 pulls numba>=0.61 / umap 0.6 which break scib-metrics' njit path
+  - scanpy>=1.10
+  - anndata>=0.10
+  - leidenalg
+  - python-igraph
+  - harmonypy
+  - scikit-misc
+  - scikit-learn
+  - matplotlib
+  - pandas
+  - numba=0.60.*         # pinned: known-good with scib-metrics
+  - pip
+  - pip:
+      - scvi-tools>=1.1
+      - scib-metrics>=0.5
+      - umap-learn==0.5.7  # pinned: avoids the 0.6 nearest_neighbors njit regression
+      - pynndescent>=0.5.11
+      - scrublet
