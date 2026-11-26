@@ -12,6 +12,7 @@ def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--input", required=True)
     p.add_argument("--batch-key", default="batch")
+    p.add_argument("--seed", type=int, default=0)
     p.add_argument("--output", required=True)
     args = p.parse_args()
 
@@ -21,15 +22,18 @@ def main() -> None:
         raise ValueError(f"Batch key '{args.batch_key}' not found in adata.obs")
 
     if "X_pca" not in adata.obsm:
-        sc.pp.scale(adata, max_value=10)
-        sc.tl.pca(adata, n_comps=min(50, adata.n_vars - 1))
+        # scale a copy so the written X stays log-normalized
+        tmp = sc.pp.scale(adata, max_value=10, copy=True)
+        sc.tl.pca(tmp, n_comps=min(50, adata.n_vars - 1))
+        adata.obsm["X_pca"] = tmp.obsm["X_pca"]
 
     x = adata.obsm["X_pca"].astype(np.float64)
 
     harmony_out = harmonypy.run_harmony(
         x,
         adata.obs,
-        args.batch_key
+        args.batch_key,
+        random_state=args.seed,
     )
 
     embedding = np.asarray(harmony_out.Z_corr)

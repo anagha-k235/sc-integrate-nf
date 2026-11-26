@@ -6,16 +6,16 @@ dependencies:
   - anndata>=0.10
   - leidenalg
   - python-igraph
-  - harmonypy
+  - harmonypy=0.0.10     # pinned: 2.x (C++ rewrite) stops after 1 iteration and under-corrects
   - scikit-misc
   - scikit-learn
   - matplotlib
   - pandas
   - numba=0.60.*         # pinned: known-good with scib-metrics
+  - pytorch              # from conda-forge, not pip: pip torch bundles its own libomp -> 'OMP: Error #15' on macOS
   - pip
   - pip:
       - scvi-tools>=1.1
       - scib-metrics>=0.5
       - umap-learn==0.5.7  # pinned: avoids the 0.6 nearest_neighbors njit regression
       - pynndescent>=0.5.11
-      - scrublet

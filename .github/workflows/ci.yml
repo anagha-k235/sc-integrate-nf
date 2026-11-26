@@ -21,8 +21,16 @@ jobs:
         run: python assets/make_test_data.py
       - name: Run pipeline end-to-end (test profile, local executor)
         run: nextflow run . -profile test -ansi-log false
-      - name: Check outputs exist
-        run: test -f results/benchmark/metrics.csv && test -f results/report.html
+      - name: Check outputs exist and full scib-metrics suite ran
+        run: |
+          test -f results/benchmark/metrics.csv && test -f results/report.html
+          grep -q '^scib-metrics' results/benchmark/benchmark_mode.txt
+      - name: Install nf-test
+        run: |
+          curl -fsSL https://get.nf-test.com | bash
+          sudo mv nf-test /usr/local/bin/
+      - name: nf-test
+        run: nf-test test tests/
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: results, path: results/ }

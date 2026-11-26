@@ -1,0 +1,10 @@
+cell_type,n_cells,Unintegrated,harmony,scanvi,scvi
+CD4 T cells,4993,0.894,0.917,0.887,0.884
+CD14+ Monocytes,2227,0.875,0.892,0.901,0.906
+B cells,1619,0.934,0.951,0.93,0.927
+CD8 T cells,1445,0.913,0.936,0.904,0.897
+NK cells,455,0.931,0.949,0.927,0.92
+Other,427,0.779,0.852,0.837,0.881
+FCGR3A+ Monocytes,351,0.928,0.942,0.923,0.922
+Dendritic Cells,339,0.92,0.933,0.941,0.942
+Megakaryocytes,88,0.847,0.834,0.881,0.883

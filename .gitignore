@@ -9,8 +9,9 @@ work/
 .nf-test.log
 nf-test.config
 
-# Pipeline results
-results/
+# Pipeline results (anchored so docs/results/, the published summaries, stays tracked)
+/results*/
+/work_*/
 results_all_methods*/
 reports/
 
@@ -42,3 +43,9 @@ venv/
 *.pem
 *.key
 .aws/
+
+# Downloaded real datasets
+data/
+
+# Review notes and reference PDFs are kept outside the repo
+*.pdf

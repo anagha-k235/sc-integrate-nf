@@ -8,7 +8,10 @@ workflow INTEGRATION {
     norm_h5ad     // single path channel
 
   main:
-    want = params.methods.tokenize(',')*.trim()
+    def valid = ['scvi', 'harmony', 'scanvi']
+    want = params.methods.tokenize(',')*.trim()*.toLowerCase()
+    def bad = want - valid
+    if( bad || !want ) error "Invalid --methods '${params.methods}': unknown ${bad}. Valid: ${valid.join(',')}"
     ch   = Channel.empty()
 
     if( 'scvi'    in want ) ch = ch.mix( INTEGRATE_SCVI(norm_h5ad) )
@@ -19,4 +22,5 @@ workflow INTEGRATION {
 
   emit:
     integrated = CLUSTER.out.h5ad    // tuple(method, h5ad)
+    umap       = CLUSTER.out.umap    // tuple(method, csv) - small table for the report
 }

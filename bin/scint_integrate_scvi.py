@@ -10,9 +10,11 @@ def main() -> None:
     p.add_argument("--input", required=True)
     p.add_argument("--batch-key", default="batch")
     p.add_argument("--n-latent", type=int, default=30)
+    p.add_argument("--seed", type=int, default=0)
     p.add_argument("--output", required=True)
     args = p.parse_args()
 
+    scvi.settings.seed = args.seed
     adata = sc.read_h5ad(args.input)
     scvi.model.SCVI.setup_anndata(adata, layer="counts", batch_key=args.batch_key)
     model = scvi.model.SCVI(adata, n_latent=args.n_latent)

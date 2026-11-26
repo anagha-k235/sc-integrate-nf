@@ -7,6 +7,7 @@ version-sensitive regression), compute a core, dependency-light subset
 (ARI, NMI, bio/batch silhouette) so the pipeline still emits a ranked table.
 """
 import argparse
+import traceback
 import anndata as ad
 import numpy as np
 import scanpy as sc
@@ -32,18 +33,21 @@ def _load(baseline, integrated):
     return combined, keys
 
 
-def _full(combined, keys, batch_key, label_key):
+def _full(combined, keys, batch_key, label_key, n_jobs):
     from scib_metrics.benchmark import Benchmarker
 
     bm = Benchmarker(
         combined, batch_key=batch_key, label_key=label_key,
-        embedding_obsm_keys=keys, n_jobs=-1,
+        embedding_obsm_keys=keys, n_jobs=n_jobs,
+        # PCR comparison against the unintegrated PCA instead of recomputing PCA on X
+        pre_integrated_embedding_obsm_key="Unintegrated" if "Unintegrated" in keys else None,
     )
     bm.benchmark()
     return bm.get_results(min_max_scale=False)
 
 
 def _fallback(combined, keys, batch_key, label_key):
+    """Core metrics only. Not comparable to the full suite; the mode is reported."""
     import pandas as pd
     from sklearn.cluster import KMeans
     from sklearn.metrics import (
@@ -52,7 +56,11 @@ def _fallback(combined, keys, batch_key, label_key):
 
     labels = combined.obs[label_key].astype(str).values
     batches = combined.obs[batch_key].astype(str).values
-    k = max(2, len(np.unique(labels)))
+    n_labels = len(np.unique(labels))
+    n_batches = len(np.unique(batches))
+    k = max(2, n_labels)
+    # silhouette is O(n^2): subsample on large data
+    sil_n = min(combined.n_obs, 10_000)
     rows = {}
     for key in keys:
         emb = combined.obsm[key]
@@ -60,8 +68,10 @@ def _fallback(combined, keys, batch_key, label_key):
         ari = adjusted_rand_score(labels, pred)
         nmi = normalized_mutual_info_score(labels, pred)
         # bio: higher = cell types separated; batch: higher = batches mixed
-        bio_sil = (silhouette_score(emb, labels) + 1) / 2 if k > 1 else np.nan
-        batch_sil = 1 - (silhouette_score(emb, batches) + 1) / 2 if len(set(batches)) > 1 else np.nan
+        bio_sil = ((silhouette_score(emb, labels, sample_size=sil_n, random_state=0) + 1) / 2
+                   if n_labels > 1 else np.nan)
+        batch_sil = (1 - (silhouette_score(emb, batches, sample_size=sil_n, random_state=0) + 1) / 2
+                     if n_batches > 1 else np.nan)
         bio = np.nanmean([ari, nmi, bio_sil])
         batch = np.nanmean([batch_sil])
         rows[key] = {
@@ -73,34 +83,54 @@ def _fallback(combined, keys, batch_key, label_key):
     return pd.DataFrame(rows).T
 
 
+def _score(combined, keys, batch_key, label_key, n_jobs):
+    try:
+        return _full(combined, keys, batch_key, label_key, n_jobs), "scib-metrics (full suite)"
+    except Exception as e:  # known: numba/umap version regressions inside scib-metrics
+        traceback.print_exc()
+        print(f"[benchmark] full suite unavailable ({type(e).__name__}: {e}); "
+              f"using core-metrics fallback. Pin env/environment.yml for the full suite.")
+        return _fallback(combined, keys, batch_key, label_key), "core fallback"
+
+
 def main() -> None:
     p = argparse.ArgumentParser()
     p.add_argument("--baseline", required=True, help="norm.h5ad (has X_unintegrated)")
     p.add_argument("--integrated", nargs="+", required=True)
     p.add_argument("--batch-key", default="batch")
     p.add_argument("--label-key", default="cell_type")
+    p.add_argument("--n-jobs", type=int, default=1)
     p.add_argument("--output", required=True)
+    p.add_argument("--mode-output", required=True)
+    p.add_argument("--heldout-output", default=None,
+                   help="also score all methods on the cells whose labels scANVI did not see")
+    p.add_argument("--scanvi-label-frac", type=float, default=0.3)
+    p.add_argument("--seed", type=int, default=0)
     args = p.parse_args()
 
     combined, keys = _load(args.baseline, args.integrated)
+    # config errors must fail loudly, not be hidden by the fallback below
+    if args.batch_key not in combined.obs:
+        raise KeyError(f"batch key {args.batch_key!r} not in obs: {list(combined.obs.columns)}")
     label_key = args.label_key if args.label_key in combined.obs else None
     if label_key is None:
         combined.obs["_label"] = "all"
         label_key = "_label"
 
-    try:
-        df = _full(combined, keys, args.batch_key, label_key)
-        mode = "scib-metrics (full suite)"
-    except Exception as e:
-        print(f"[benchmark] full suite unavailable ({type(e).__name__}); "
-              f"using core-metrics fallback. Pin env/environment.yml for the full suite.")
-        df = _fallback(combined, keys, args.batch_key, label_key)
-        mode = "core fallback"
-
+    df, mode = _score(combined, keys, args.batch_key, label_key, args.n_jobs)
     df.to_csv(args.output)
 
-    mode_path = args.output.replace("metrics.csv", "benchmark_mode.txt")
-    with open(mode_path, "w") as fh:
+    # scANVI trained on the labels of a random subset of cells; scoring everyone on the
+    # remaining cells (the same cells for every method) removes that advantage
+    if args.heldout_output and "scanvi" in keys and label_key == args.label_key:
+        from scint_integrate_scanvi import label_mask
+        seen = label_mask(combined.n_obs, args.scanvi_label_frac, args.seed)
+        held = combined[~seen].copy()
+        df_h, _ = _score(held, keys, args.batch_key, label_key, args.n_jobs)
+        df_h.to_csv(args.heldout_output)
+        print(f"[benchmark] held-out scoring on {held.n_obs} cells whose labels scANVI did not see")
+
+    with open(args.mode_output, "w") as fh:
         fh.write(mode + "\n")
 
     print(f"[benchmark] mode={mode}; scored {keys} -> {args.output}")

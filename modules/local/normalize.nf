@@ -6,8 +6,9 @@ process NORMALIZE {
     path 'norm.h5ad', emit: h5ad
   script:
   """
-  normalize.py --inputs ${qc_h5ads} \\
+  scint_normalize.py --inputs ${qc_h5ads} \\
     --batch-key ${params.batch_key} --n-hvg ${params.n_hvg} \\
+    --min-cells ${params.min_cells} \\
     --output norm.h5ad
   """
 }

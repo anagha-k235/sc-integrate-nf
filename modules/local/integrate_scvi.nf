@@ -7,7 +7,7 @@ process INTEGRATE_SCVI {
     tuple val('scvi'), path('scvi.h5ad')
   script:
   """
-  integrate_scvi.py --input ${norm} --batch-key ${params.batch_key} \\
-    --n-latent ${params.n_latent} --output scvi.h5ad
+  scint_integrate_scvi.py --input ${norm} --batch-key ${params.batch_key} \\
+    --n-latent ${params.n_latent} --seed ${params.seed} --output scvi.h5ad
   """
 }

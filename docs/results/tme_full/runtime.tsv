@@ -1,0 +1,142 @@
+name	realtime
+QC (AziziBRCA_8)	5.8s
+QC (AziziBRCA_7)	5.8s
+QC (DuranteUVM_BSSR0022)	5.5s
+QC (AziziBRCA_5)	5.2s
+QC (AziziBRCA_3)	4.8s
+QC (DuranteUVM_UMM059)	5s
+QC (AziziBRCA_6)	20.2s
+QC (AziziBRCA_1)	26.8s
+QC (DuranteUVM_UMM061)	21.2s
+QC (DuranteUVM_UMM062)	27s
+QC (DuranteUVM_UMM063)	21s
+QC (DuranteUVM_UMM064)	6.6s
+QC (DuranteUVM_UMM067L)	6.5s
+QC (AziziBRCA_2)	31.2s
+QC (DuranteUVM_UMM041L)	33.9s
+QC (DuranteUVM_UMM065)	36s
+QC (DuranteUVM_UMM069)	31.5s
+QC (DuranteUVM_UMM066)	46.9s
+QC (GestilingerOv_Tumor59)	44.4s
+QC (AziziBRCA_4)	1m 1s
+QC (GestilingerOv_Tumor77)	25.3s
+QC (GestilingerOv_Tumor89)	22.4s
+QC (GestilingerOv_Tumor90)	23s
+QC (GestilingerOv_Tumor76)	42.4s
+QC (JerbyMEL_Mel04.3)	8.6s
+QC (JerbyMEL_Mel102)	6.8s
+QC (JerbyMEL_Mel103)	6.9s
+QC (JerbyMEL_Mel105)	6.7s
+QC (HLCALUAD_1)	24s
+QC (JerbyMEL_Mel116)	3.9s
+QC (JerbyMEL_Mel106)	4.1s
+QC (JerbyMEL_Mel112)	4s
+QC (JerbyMEL_Mel110)	4.1s
+QC (JerbyMEL_Mel121.1)	4.2s
+QC (JerbyMEL_Mel126)	4.3s
+QC (JerbyMEL_Mel128)	4.3s
+QC (JerbyMEL_Mel129pa)	4.5s
+QC (JerbyMEL_Mel129pb)	4.2s
+QC (JerbyMEL_Mel194)	4.4s
+QC (JerbyMEL_Mel478)	4.3s
+QC (JerbyMEL_Mel74)	4.3s
+QC (JerbyMEL_Mel71)	4.4s
+QC (JerbyMEL_Mel53)	4.5s
+QC (JerbyMEL_Mel60)	4.5s
+QC (JerbyMEL_Mel58)	4.4s
+QC (JerbyMEL_Mel72)	4.4s
+QC (JerbyMEL_Mel75)	4.5s
+QC (JerbyMEL_Mel78)	4.5s
+QC (JerbyMEL_Mel79)	4.8s
+QC (JerbyMEL_Mel80)	4.7s
+QC (JerbyMEL_Mel82)	4.6s
+QC (JerbyMEL_Mel81)	4.6s
+QC (JerbyMEL_Mel88)	4.7s
+QC (JerbyMEL_Mel84)	4.5s
+QC (JerbyMEL_Mel98)	4.6s
+QC (JerbyMEL_Mel89)	4.7s
+QC (JerbyMEL_Mel94)	4.6s
+QC (KaraayvazBRCA_PT039)	4.6s
+QC (KaraayvazBRCA_PT058)	4.6s
+QC (KaraayvazBRCA_PT084)	4.6s
+QC (KaraayvazBRCA_PT081)	4.7s
+QC (KaraayvazBRCA_PT126)	4.6s
+QC (KaraayvazBRCA_PT089)	4.6s
+QC (MaHCC_S02_)	4.7s
+QC (MaHCC_S07_)	4.5s
+QC (MaHCC_S08_)	4.7s
+QC (MaHCC_S09_)	4.7s
+QC (MaHCC_S11_)	4.9s
+QC (MaHCC_S10_)	4.7s
+QC (MaHCC_S355)	4.7s
+QC (MaHCC_S12_)	4.6s
+QC (MaHCC_S16_)	4.6s
+QC (MaHCC_S15_)	4.9s
+QC (MaHCC_S19_)	4.7s
+QC (MaHCC_S21_)	4.6s
+QC (MaHCC_S20_)	4.6s
+QC (MaHCC_S300)	5s
+QC (MaHCC_S305)	4.7s
+QC (MaHCC_S351)	4.7s
+QC (MaHCC_S358)	4.8s
+QC (MaHCC_S364)	4.7s
+QC (MaHCC_S365)	5s
+QC (Nieto_P1)	5.1s
+QC (QianBRCA_BC_11)	6.8s
+QC (QianBRCA_BC_10)	5.6s
+QC (QianBRCA_BC_13)	5.9s
+QC (QianBRCA_BC_12)	4.8s
+QC (QianBRCA_BC_9)	6.5s
+QC (QianBRCA_BC_14)	6.3s
+QC (QianBRCA_BC_4)	6.4s
+QC (QianBRCA_BC_1)	25.3s
+QC (QianBRCA_BC_6)	5s
+QC (QianBRCA_BC_8)	6s
+QC (QianBRCA_BC_3)	23.9s
+QC (QianBRCA_BC_2)	24.3s
+QC (QianBRCA_BC_7)	5.5s
+QC (HLCALUAD_3)	2m 7s
+QC (QianBRCA_BC_5)	24.7s
+QC (QianCRC_CRC_5)	5.7s
+QC (QianCRC_CRC_4)	6.2s
+QC (QianLUAD_LC_1)	5.2s
+QC (HLCALUAD_2)	2m 20s
+QC (QianLUAD_LC_2)	5.2s
+QC (QianCRC_CRC_6)	4.7s
+QC (QianCRC_CRC_7)	4.8s
+QC (QianCRC_CRC_1)	31.1s
+QC (QianCRC_CRC_3)	27s
+QC (QianCRC_CRC_2)	28.9s
+QC (QianLUAD_LC_6)	5.2s
+QC (QianLUAD_LC_8)	8s
+QC (QianLUAD_LC_4)	53.4s
+QC (QianOv_OvC_4)	28.2s
+QC (QianLUAD_LC_3)	47.3s
+QC (SoleSKCM_S2)	4.9s
+QC (QianLUAD_LC_7)	51.8s
+QC (SoleSKCM_S1)	6s
+QC (QianLUAD_LC_5)	1m 4s
+QC (SoleSKCM_S4)	6.1s
+QC (QianOv_OvC_5)	26.4s
+QC (QianOv_OvC_2)	23.3s
+QC (QianOv_OvC_1)	1m 6s
+QC (SoleSKCM_S3)	19.7s
+QC (ZhengPBMC_1)	7.1s
+QC (QianOv_OvC_3)	24s
+QC (SoleSKCM_S5)	24.3s
+QC (ZilionisLUAD_p2)	27.2s
+QC (ZilionisLUAD_p6)	25.4s
+QC (ZilionisLUAD_p4)	22.9s
+QC (ZilionisLUAD_p7)	27.8s
+QC (ZilionisLUAD_p5)	21.6s
+QC (ZilionisLUAD_p1)	58.5s
+QC (ZilionisLUAD_p3)	39.6s
+NORMALIZE	52.5s
+INTEGRATION:INTEGRATE_HARMONY (harmony)	3m 35s
+INTEGRATION:CLUSTER (harmony)	3m 27s
+INTEGRATION:INTEGRATE_SCVI (scvi)	19m 42s
+INTEGRATION:CLUSTER (scvi)	3m 27s
+INTEGRATION:INTEGRATE_SCANVI (scanvi)	47m 22s
+INTEGRATION:CLUSTER (scanvi)	3m
+BENCHMARK	3h 16m 16s
+REPORT	24.8s

@@ -2,12 +2,15 @@ process REPORT {
   publishDir "${params.outdir}", mode: 'copy'
   input:
     path metrics
-    path integrated
+    path mode
+    path umaps
   output:
     path 'report.html'
+    path 'summary.md'
+    path '*.png'
   script:
   """
-  report.py --metrics ${metrics} --integrated ${integrated} \\
+  scint_report.py --metrics ${metrics} --mode ${mode} --umaps ${umaps} \\
     --output report.html
   """
 }

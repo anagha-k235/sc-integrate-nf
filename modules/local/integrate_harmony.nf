@@ -7,7 +7,7 @@ process INTEGRATE_HARMONY {
     tuple val('harmony'), path('harmony.h5ad')
   script:
   """
-  integrate_harmony.py --input ${norm} --batch-key ${params.batch_key} \\
-    --output harmony.h5ad
+  scint_integrate_harmony.py --input ${norm} --batch-key ${params.batch_key} \\
+    --seed ${params.seed} --output harmony.h5ad
   """
 }

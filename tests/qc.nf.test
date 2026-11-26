@@ -1,0 +1,50 @@
+// QC must refuse raw counts that don't line up with the normalized X (run: nf-test test tests/qc.nf.test).
+// Fixtures come from `python assets/make_test_data.py`.
+nextflow_process {
+    name "QC checks .raw against X"
+    script "modules/local/qc.nf"
+    process "QC"
+
+    test("accepts .raw counts that match the log-normalized X") {
+        when {
+            params {
+                outdir     = "$outputDir"
+                batch_key  = "batch"
+                min_genes  = 50
+                max_pct_mt = 20
+            }
+            process {
+                """
+                input[0] = Channel.of(['raw_ok', file("${projectDir}/test_data/raw_ok.h5ad", checkIfExists: true)])
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert path(process.out.h5ad[0][1]).exists()
+        }
+    }
+
+    test("rejects .raw whose gene axis is shuffled relative to X") {
+        when {
+            params {
+                outdir     = "$outputDir"
+                batch_key  = "batch"
+                min_genes  = 50
+                max_pct_mt = 20
+            }
+            process {
+                """
+                input[0] = Channel.of(['raw_mismatched', file("${projectDir}/test_data/raw_mismatched.h5ad", checkIfExists: true)])
+                """
+            }
+        }
+
+        then {
+            assert process.failed
+            assert process.stdout.any { it.contains(".raw does not match X") } ||
+                   process.stderr.any { it.contains(".raw does not match X") }
+        }
+    }
+}

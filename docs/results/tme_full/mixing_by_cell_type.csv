@@ -1,0 +1,12 @@
+cell_type,n_cells,Unintegrated,harmony,scanvi,scvi
+T cell,117431,0.15,0.346,0.24,0.21
+epithelial cell,55531,0.031,0.139,0.045,0.041
+mononuclear phagocyte,51551,0.097,0.288,0.188,0.143
+fibroblast,48038,0.044,0.153,0.079,0.059
+malignant cell,47471,0.017,0.115,0.033,0.026
+endothelial cell,28733,0.069,0.127,0.111,0.097
+B cell,21264,0.165,0.408,0.246,0.216
+neutrophil,11636,0.024,0.056,0.017,0.017
+mast cell,4505,0.09,0.275,0.149,0.11
+plasmacytoid dendritic cell,1351,0.242,0.566,0.376,0.321
+megakaryocyte,130,0.212,0.244,0.237,0.221

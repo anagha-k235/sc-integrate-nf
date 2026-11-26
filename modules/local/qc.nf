@@ -7,9 +7,9 @@ process QC {
     tuple val(sample), path("${sample}.qc.h5ad"), emit: h5ad
   script:
   """
-  qc.py --input ${h5ad} --sample ${sample} \\
+  scint_qc.py --input ${h5ad} --sample ${sample} \\
     --batch-key ${params.batch_key} \\
-    --min-genes ${params.min_genes} --min-cells ${params.min_cells} \\
+    --min-genes ${params.min_genes} \\
     --max-pct-mt ${params.max_pct_mt} \\
     --output ${sample}.qc.h5ad
   """
